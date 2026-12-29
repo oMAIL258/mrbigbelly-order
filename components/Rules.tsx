@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useLang } from '@/lib/i18n';
 
 /**
@@ -23,6 +24,9 @@ export function Rules({ satangPerPoint, validMonths }: { satangPerPoint: number;
       <ul className="mt-2 space-y-1.5 text-ink-2 text-xs leading-relaxed">
         {lines.map((line, i) => <li key={i} className="flex gap-2"><span className="text-ink-3">·</span>{line}</li>)}
       </ul>
+      <Link href="/privacy" className="mt-3 inline-block text-ink-3 text-xs underline underline-offset-2">
+        {t.privacyTitle}
+      </Link>
     </section>
   );
 }
