@@ -206,6 +206,15 @@ export default function JoinPage() {
                 {busy || !ready ? '…' : onFile ? t.savePhone : t.joinButton}
               </button>
             </div>
+            {/* Shown to people joining only. A member changing their number has
+                seen it before, and nobody is asked to acknowledge it again. */}
+            {!onFile && (
+              <p className="text-ink-3 text-xs text-center leading-relaxed">
+                {t.joinConsentBefore}
+                <Link href="/privacy" className="text-accent underline underline-offset-2">{t.joinConsentLink}</Link>
+                {t.joinConsentAfter}
+              </p>
+            )}
           </form>
         )}
 
